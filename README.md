@@ -11,9 +11,9 @@ Academic project — **Engenharia de Agentes e IA Agêntica, PUC Minas**.
 | Version | Architecture | Material |
 | --- | --- | --- |
 | v1.0 | Single ReAct agent | [Original documentation](https://github.com/andrecruzdevbr/traceforge-ai/blob/9d735b6a5d7dd79e96e6ebe63a030c2e5128d05c/README.md) · [Colab v1](https://colab.research.google.com/drive/1mJfBVKvyEvv5uwLYqcLkqc9YR9BB2p7P) |
-| v2.0 | Coordinated multi-agent architecture | [Notebook](TraceForge_AI_v2_Entrega_II_Final.ipynb) · [Latest validation output](TraceForge_AI_v2_Validacao_Gemini.md) |
+| v2.0 | Coordinated multi-agent architecture | [Notebook](TraceForge_AI_v2.ipynb) · [Latest validation output](TraceForge_AI_v2_Validacao_Gemini.md) |
 
-[Open v2 in Google Colab](https://colab.research.google.com/github/andrecruzdevbr/traceforge-ai/blob/main/TraceForge_AI_v2_Entrega_II_Final.ipynb)
+[Open v2 in Google Colab](https://colab.research.google.com/github/andrecruzdevbr/traceforge-ai/blob/main/TraceForge_AI_v2.ipynb)
 
 ## Architecture
 
