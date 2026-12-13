@@ -1,65 +1,82 @@
-# TraceForge AI v1.0
+# TraceForge AI v2.0
 
 **Autonomous Root Cause Investigator**
 
-An evidence-driven, single-agent AI system for investigating synthetic SaaS payment and integration incidents. Built with **Python**, **Gemini**, **ReAct**, **ChromaDB** and **vector RAG**, and designed to run in **Google Colab**.
+An evidence-driven, multi-agent AI system for investigating synthetic SaaS payment and integration incidents. Built with Python, Google Gemini, LangGraph, Pydantic, ChromaDB and vector RAG.
 
-[Open the latest notebook in Google Colab](https://colab.research.google.com/drive/1mJfBVKvyEvv5uwLYqcLkqc9YR9BB2p7P)
+Academic project — **Engenharia de Agentes e IA Agêntica, PUC Minas**.
+
+## Project versions
+
+| Version | Architecture | Material |
+| --- | --- | --- |
+| v1.0 | Single ReAct agent | [Original documentation](https://github.com/andrecruzdevbr/traceforge-ai/blob/9d735b6a5d7dd79e96e6ebe63a030c2e5128d05c/README.md) · [Colab v1](https://colab.research.google.com/drive/1mJfBVKvyEvv5uwLYqcLkqc9YR9BB2p7P) |
+| v2.0 | Coordinated multi-agent architecture | [Notebook](TraceForge_AI_v2_Entrega_II_Final.ipynb) · [Latest validation output](TraceForge_AI_v2_Validacao_Gemini.md) |
+
+[Open v2 in Google Colab](https://colab.research.google.com/github/andrecruzdevbr/traceforge-ai/blob/main/TraceForge_AI_v2_Entrega_II_Final.ipynb)
 
 ## Architecture
 
-```text
-Incident + objectives
-        |
-  Gemini ReAct agent
-  (decide / act / observe)
-        |
-  Python runtime & guardrails
-   /       |         \
-11 tools  RAG     Isolated
-          |       simulation
-       ChromaDB
-   \       |         /
-   Evidence-backed report
+```mermaid
+flowchart TD
+    A[Incident] --> C[Coordinator]
+    C --> T[Transactions specialist]
+    C --> P[Platform specialist]
+    C --> K[Knowledge specialist]
+    T --> C
+    P --> C
+    K --> C
+    K --> R[(ChromaDB / RAG)]
+    R --> K
+    C --> S[Evidence-based synthesis]
+    S --> E[Final diagnosis]
 ```
 
-One LLM agent chooses the next action. Python tools fetch operational evidence, while the runtime enforces limits, validates structured decisions and evidence identifiers, and handles transient errors. RAG retrieves contextual procedures, not transaction facts.
+The coordinator dynamically delegates investigations to specialized agents. Each specialist uses its own instructions, authorized tools and structured contracts. Shared state records observations, evidence identifiers, specialist reports and execution traces. Python validates proposed actions and conclusions.
 
-## Features
+## Capabilities
 
-- **11 investigation tools:** payment and order records, webhooks, logs, queue status, deployment context, invariant checks, knowledge retrieval, and isolated hypothesis testing.
-- **ReAct loop:** tool selection follows a decide–act–observe cycle.
-- **Vector RAG:** Gemini embeddings + ChromaDB; 12 synthetic knowledge documents organized into 19 chunks in the evaluated index.
-- **Pydantic structured outputs**, evidence identifiers and checked document citations.
-- **Robust runtime:** bounded steps and tool calls, request pacing, retries and validation feedback.
-- **Safe demonstrations:** synthetic incidents, no real payment integrations and no production mutations.
+- Dynamic orchestration using LangGraph and conditional routing.
+- Three specialists: transactions, platform and knowledge.
+- Eleven investigation tools inherited from v1, with role-specific permissions.
+- Pydantic contracts for structured agent communication and evidence-backed synthesis.
+- Vector RAG for retrieving operational procedures; transaction facts come from operational tools.
+- Synthetic correction simulations, evidence validation, bounded execution and audit export.
+- Shared API pacing, transient-error retries and structured-response recovery.
 
 ## Evaluation
 
+Latest Gemini execution reported from Colab:
+
 | Metric | Result |
 | --- | ---: |
-| Offline tests | 28 / 28 passed |
-| Synthetic incidents correctly classified | 6 / 6 |
-| Accuracy on the evaluated synthetic suite | 100% |
-| API interruptions in the final run | 0 |
+| Offline synthetic scenarios correctly classified | 6/6 |
+| Gemini scenarios completed | 6/6 |
+| Classification accuracy | 100% |
+| Execution coverage | 100% |
+| Final unresolved execution errors | 0 |
+| Collected evidence items | 40 |
+| Evidence references cited | 38 |
+| Document references cited (including repetitions) | 15 |
+| Recorded API calls | 69 (60 generation + 9 embedding) |
 
-The tested incidents cover confirmed failures, an idempotent duplicate webhook scenario and an inconclusive case with insufficient payment evidence. A separate live investigation verified that the Gemini agent could call the RAG tool and cite a retrieved source.
+The notebook file retains the preceding validation session (6/6 correct, 82 recorded API calls). The latest session is documented separately in the validation output. Offline rule-based tests validate infrastructure and controls; they do not measure Gemini inference accuracy.
 
-**Evaluation limitation:** Results reflect six curated synthetic incidents in the tested run. They do not establish generalization to real-world incidents or guarantee production accuracy.
+The six curated scenarios cover identifier mismatch, idempotent duplicate webhook, unverified payment, delivery failure, dead-letter queue and deployment regression. These results do not establish production performance or definitive causality in every case. No production changes were executed.
 
 ## Run
 
-1. Open the Colab notebook linked above.
-2. Store your own `GEMINI_API_KEY` using **Google Colab Secrets** and enable access for the notebook.
-3. Run cells sequentially; dependencies are installed within the notebook.
-4. Inspect the offline tests, RAG demonstration, tool traces and incident classification table.
+1. Open the v2 notebook in Google Colab.
+2. Add your own `GEMINI_API_KEY` in Colab Secrets and grant notebook access.
+3. Run cells in order. Dependencies are installed within the notebook.
+4. Inspect offline tests, agent traces, the Gemini evaluation and the audit export.
 
-Never paste API keys in code or commit them to GitHub. Gemini API executions depend on current access, quotas and availability. Readers can review saved outputs without re-running the notebook.
+API availability and quotas may affect execution. Never commit credentials. All operational records are synthetic.
 
 ## Technologies
 
-Python · Google Gemini · google-genai · ReAct · RAG · ChromaDB · Pydantic · pandas · Google Colab
+Python · Gemini · google-genai · LangGraph · Pydantic · ChromaDB · RAG · pandas · Google Colab
 
-## Context
+## Next steps
 
-Academic project created for **Engenharia de Agentes e IA Agêntica** at **PUC Minas**. This repository documents the first-stage single-agent implementation.
+Governance, observability, continuous evaluation and human oversight in the next academic stage.
